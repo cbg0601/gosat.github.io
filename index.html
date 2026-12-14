@@ -99,7 +99,6 @@
     }
     nav a:hover::after { width: 100%; }
 
-    /* 평상시에는 Admin 버튼을 완전히 숨김 (관리자 모드 활성화 시에만 노출) */
     .admin-control-li { display: none; align-items: center; }
     body.admin-mode .admin-control-li { display: flex; }
 
@@ -146,7 +145,6 @@
       text-shadow: 0 20px 40px rgba(0,0,0,0.8); white-space: pre-line;
     }
 
-    /* 단단한 플라스틱 강체 사원증 (Rigid Lanyard) */
     .lanyard-container {
       position: absolute; top: -4%; right: calc(150px + 5vw); width: 320px; z-index: 5;
       display: flex; flex-direction: column; align-items: center;
@@ -422,7 +420,6 @@
 
     .media-caption { margin-top: 10px; font-size: 0.85rem; color: #888; font-style: italic; line-height: 1.4; }
 
-    /* Before / After 2-Way 비교 슬라이더 스타일 */
     .ba-slider-container {
       position: relative; overflow: hidden; border-radius: 12px;
       border: 1px solid rgba(255,255,255,0.15); box-shadow: 0 20px 50px rgba(0,0,0,0.8);
@@ -454,7 +451,6 @@
     .ba-badge-before { left: 16px; color: #ffb703; }
     .ba-badge-after { right: 16px; }
 
-    /* 이미지 라이트박스(Lightbox) 전체화면 확대 뷰어 */
     #lightboxOverlay {
       position: fixed; inset: 0; background: rgba(0,0,0,0.94); z-index: 95000;
       display: none; justify-content: center; align-items: center; padding: 30px;
@@ -473,7 +469,6 @@
     }
     .lightbox-close-btn:hover { background: #ffb703; color: #000; }
 
-    /* 노션형 리치 텍스트 블록 출력 컨테이너 */
     .detail-text-wrapper {
       width: 100%; background: rgba(255,255,255,0.02);
       padding: 35px; border-radius: 12px; color: #d0d0d0;
@@ -545,7 +540,6 @@
     }
     .panel-btn:hover { background: #ffb703; color: #000; border-color: #ffb703; }
 
-    /* 노션 스타일 리치 텍스트 툴바 & 슬래시(/) 커맨드 메뉴 */
     .notion-toolbar {
       display: flex; flex-wrap: wrap; gap: 6px; background: #222; padding: 10px; border-radius: 8px 8px 0 0;
       border: 1px solid #444; border-bottom: none; align-items: center;
@@ -607,7 +601,12 @@
     .btn-cancel { background: transparent; border: 1px solid #555; color: #ccc; padding: 10px 20px; border-radius: 6px; cursor: pointer; }
     .btn-save { background: #fff; color: #000; border: none; padding: 10px 24px; border-radius: 6px; font-weight: bold; cursor: pointer; }
 
-    .cat-input-row { display: flex; gap: 10px; margin-bottom: 10px; align-items: center; }
+    .cat-input-row { display: flex; gap: 8px; margin-bottom: 10px; align-items: center; }
+    .btn-move-cat {
+      background: #2a2a2a; color: #fff; border: 1px solid #444;
+      padding: 10px 12px; border-radius: 6px; cursor: pointer; transition: all 0.2s;
+    }
+    .btn-move-cat:hover { background: #ffb703; color: #000; border-color: #ffb703; }
     .btn-delete-cat { background: #e63946; color: #fff; border: none; padding: 10px 14px; border-radius: 6px; cursor: pointer; }
 
     footer { padding: 60px 50px; border-top: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; align-items: center; background: #050505; }
@@ -676,7 +675,6 @@
   <canvas id="webgl-canvas"></canvas>
   <div class="custom-cursor"></div>
 
-  <!-- 이미지 라이트박스(Lightbox) 모달 -->
   <div id="lightboxOverlay" onclick="closeLightbox()">
     <button class="lightbox-close-btn" onclick="closeLightbox()"><i class="fa-solid fa-xmark"></i></button>
     <img id="lightboxImg" src="" alt="Zoomed View">
@@ -684,7 +682,6 @@
 
   <header>
     <div class="logo-container">
-      <!-- 1번 클릭: 홈으로 이동 / 1.5초 내 5연속 클릭: 시크릿 Admin 모달 오픈 -->
       <div class="logo" id="siteLogoText" onclick="handleLogoClick(event)"></div>
       <i class="fa-solid fa-pen-to-square inline-edit-icon" onclick="openSiteConfigModal()" title="Edit Logo Text"></i>
     </div>
@@ -709,7 +706,6 @@
         </div>
       </div>
 
-      <!-- 단단한 플라스틱 강체 사원증 -->
       <div class="lanyard-container" id="lanyardCard" style="top: -4%;">
         <div class="lanyard-strap-wrapper" id="lanyardStrapWrapper">
           <div class="lanyard-strap">
@@ -782,7 +778,6 @@
     </div>
   </div>
 
-  <!-- 사원증 설정 모달 -->
   <div class="modal-overlay" id="idCardConfigModal">
     <div class="modal-box">
       <h3 class="modal-title">EDIT ID CARD</h3>
@@ -836,7 +831,6 @@
     </div>
   </div>
 
-  <!-- 사이트 설정 모달 -->
   <div class="modal-overlay" id="siteConfigModal">
     <div class="modal-box">
       <h3 class="modal-title">EDIT SITE CONFIG</h3>
@@ -890,7 +884,6 @@
     </div>
   </div>
 
-  <!-- 관리자 로그인 모달 -->
   <div class="modal-overlay" id="authModal">
     <div class="modal-box" style="max-width: 400px;">
       <h3 class="modal-title">ADMIN LOGIN</h3>
@@ -907,7 +900,6 @@
     </div>
   </div>
 
-  <!-- 포스트 편집 모달 -->
   <div class="modal-overlay" id="postModal">
     <div class="modal-box">
       <h3 class="modal-title" id="modalHeaderTitle">ADD NEW WORK</h3>
@@ -946,7 +938,6 @@
     </div>
   </div>
 
-  <!-- 노션 리치 텍스트 에디터 모달 -->
   <div class="modal-overlay" id="textBlockModal">
     <div class="modal-box">
       <h3 class="modal-title" id="textBlockModalTitle">NOTION RICH TEXT EDITOR</h3>
@@ -1048,7 +1039,6 @@
     </div>
   </div>
 
-  <!-- 인라인 이미지 삽입 모달 -->
   <div class="modal-overlay" id="inlineImgModal" style="z-index: 25000;">
     <div class="modal-box" style="max-width: 480px;">
       <h4 style="font-family:'Syncopate'; font-size:1.1rem; margin-bottom:15px; color:#ffb703;">INSERT INLINE IMAGE</h4>
@@ -1084,7 +1074,6 @@
     </div>
   </div>
 
-  <!-- 미디어 블록 모달 -->
   <div class="modal-overlay" id="mediaBlockModal">
     <div class="modal-box">
       <h3 class="modal-title" id="mediaBlockModalTitle">MEDIA BLOCK EDITOR</h3>
@@ -1127,7 +1116,6 @@
     </div>
   </div>
 
-  <!-- Before / After 비교 슬라이더 추가/수정 모달 -->
   <div class="modal-overlay" id="beforeAfterModal">
     <div class="modal-box">
       <h3 class="modal-title" id="baModalTitle">BEFORE / AFTER SLIDER</h3>
@@ -1200,7 +1188,7 @@
 
     const CLOUD_API_KEY = "$2a$10$STrJtNXDgV2ITq3pF1PHzuJtjeHvJhEHjYS5fu302XnpdwLPdm9ai";
     const BIN_ID = "6a720229f5f4af5e29ea5959";
-    const APP_VERSION = "v4.4_secret_admin_triggers";
+    const APP_VERSION = "v4.5_category_order_controls";
 
     const defaultSiteConfig = {
       logoText: "STUDIO.",
@@ -1272,9 +1260,6 @@
       closeMobileNav();
     }
 
-    // -------------------------------------------------------------
-    // 시크릿 트리거 1: 좌측 상단 로고 5연속 클릭 (PC & 모바일 겸용)
-    // -------------------------------------------------------------
     let logoClickCount = 0;
     let logoClickTimer = null;
 
@@ -1283,14 +1268,12 @@
 
       if (logoClickTimer) clearTimeout(logoClickTimer);
 
-      // 1.5초 이내에 5번 연속 클릭 시 관리자 모드 모달 오픈
       if (logoClickCount >= 5) {
         logoClickCount = 0;
         triggerSecretAdminAccess();
         return;
       }
 
-      // 일반 클릭 시 홈 화면 복귀 동작 유지
       logoClickTimer = setTimeout(() => {
         if (logoClickCount === 1) {
           if (document.getElementById('detailView').style.display === 'block') {
@@ -1307,9 +1290,6 @@
       }, 350);
     }
 
-    // -------------------------------------------------------------
-    // 시크릿 트리거 2: PC 키보드 고나미 커맨드 & 치트키 타이핑
-    // -------------------------------------------------------------
     function initSecretAdminKeyboard() {
       const konamiSequence = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
       let konamiIndex = 0;
@@ -1317,12 +1297,10 @@
       let bufferTimer = null;
 
       window.addEventListener('keydown', (e) => {
-        // 입력창(input, textarea, 에디터) 내부에서 타이핑 중일 때는 무시
         const tag = document.activeElement ? document.activeElement.tagName : '';
         const isEditable = document.activeElement && document.activeElement.isContentEditable;
         if (tag === 'INPUT' || tag === 'TEXTAREA' || isEditable) return;
 
-        // 1) 정통 고나미 커맨드(↑↑↓↓←→←→ba) 체크
         const keyLower = e.key.length === 1 ? e.key.toLowerCase() : e.key;
         const expectedKey = konamiSequence[konamiIndex];
         if (keyLower === expectedKey || e.key === expectedKey) {
@@ -1336,7 +1314,6 @@
           konamiIndex = (e.key === konamiSequence[0]) ? 1 : 0;
         }
 
-        // 2) 시크릿 단어 치트키('gosat' 또는 'admin') 연속 타이핑 체크
         if (e.key.length === 1) {
           typedBuffer += e.key.toLowerCase();
           if (typedBuffer.length > 10) typedBuffer = typedBuffer.slice(-10);
@@ -1355,7 +1332,6 @@
     function triggerSecretAdminAccess() {
       closeMobileNav();
       if (isAdmin) {
-        // 이미 관리자 모드인 경우 한번 더 치면 관리자 모드 종료
         handleAdminClick();
       } else {
         document.getElementById('adminCodeInput').value = '';
@@ -1577,7 +1553,6 @@
             </li>
           `;
         });
-        // 평상시에는 보이지 않고 admin-mode일 때만 표시되는 관리 컨트롤 버튼
         navHtml += `
           <li class="admin-control-li">
             <button class="site-settings-btn" onclick="openSiteConfigModal()"><i class="fa-solid fa-gear"></i> EDIT SITE</button>
@@ -2369,6 +2344,21 @@
       }
     }
 
+    // -------------------------------------------------------------
+    // 카테고리 행 추가 및 순서 이동 함수
+    // -------------------------------------------------------------
+    function moveCategoryRow(btn, direction) {
+      const row = btn.closest('.cat-input-row');
+      if (!row) return;
+      const container = row.parentElement;
+
+      if (direction === -1 && row.previousElementSibling) {
+        container.insertBefore(row, row.previousElementSibling);
+      } else if (direction === 1 && row.nextElementSibling) {
+        container.insertBefore(row.nextElementSibling, row);
+      }
+    }
+
     function addCategoryInputRow(id = '', name = '') {
       const container = document.getElementById('categoryInputsContainer');
       const row = document.createElement('div');
@@ -2377,7 +2367,9 @@
       row.innerHTML = `
         <input type="hidden" class="config-cat-id" value="${catId}">
         <input type="text" class="config-cat-name" placeholder="Category Name (ex: BRAND FILM)" value="${name}" required style="flex:1;">
-        <button type="button" class="btn-delete-cat" onclick="this.parentElement.remove()"><i class="fa-solid fa-trash"></i></button>
+        <button type="button" class="btn-move-cat" onclick="moveCategoryRow(this, -1)" title="Move Up"><i class="fa-solid fa-arrow-up"></i></button>
+        <button type="button" class="btn-move-cat" onclick="moveCategoryRow(this, 1)" title="Move Down"><i class="fa-solid fa-arrow-down"></i></button>
+        <button type="button" class="btn-delete-cat" onclick="this.parentElement.remove()" title="Delete"><i class="fa-solid fa-trash"></i></button>
       `;
       container.appendChild(row);
     }
